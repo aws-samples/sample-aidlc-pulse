@@ -6,8 +6,9 @@ Plan, first one found:
   3. the "| Unit N (Name) | depends on |" matrix in the same markdown file (older runs)
 
 Progress comes from UNIT_* audit events keyed by (Stage, Unit), the same receipts AI-DLC uses. A Unit is
-"done" the way AI-DLC's own status line counts it: approved at its construction-unit checkpoint (and not
-rejected since), or, when the run uses no checkpoints, every per-unit stage completed or skipped.
+"done" the way AI-DLC's own status line counts it: approved at its construction-unit checkpoint, or at the
+walking-skeleton checkpoint for the first unit with skeleton-on (and not rejected since), or, when the run uses
+no checkpoints, every per-unit stage completed or skipped.
 """
 
 from __future__ import annotations
@@ -21,7 +22,9 @@ DAG_FILE = Path("inception") / "units-generation" / "unit-of-work-dependency.md"
 RUNTIME_GRAPH = "runtime-graph.json"
 CONSTRUCTION_DIR = "construction"
 PER_UNIT_MARKER = "unit-of-work"
-CHECKPOINT = "construction-unit"
+# Checkpoints that close a unit, as AI-DLC's own rule reads them (isCheckpointGate in aidlc-construction-checkpoints.ts):
+# every unit's end-of-unit checkpoint, and the walking skeleton, which is how the first DAG unit is approved with skeleton-on.
+CHECKPOINTS = frozenset({"construction-unit", "walking-skeleton"})
 DONE = ("completed", "skipped")
 CELL_FROM_EVENT = {
     "UNIT_STARTED": "in-progress",
@@ -213,8 +216,8 @@ def _cells_from_events(events, resolve):
 
 
 def _checkpoint_done(events, resolve) -> dict[str, str] | None:
-    """Unit -> approval time, from construction-unit checkpoint gates (approve adds, reject removes). None if unused."""
-    rows = [e for e in events if e["fields"].get("Checkpoint") == CHECKPOINT and e["event"] in ("GATE_APPROVED", "GATE_REJECTED")]
+    """Unit -> approval time, from unit-closing checkpoint gates (approve adds, reject removes). None if unused."""
+    rows = [e for e in events if e["fields"].get("Checkpoint") in CHECKPOINTS and e["event"] in ("GATE_APPROVED", "GATE_REJECTED")]
     merged = [e for e in events if e["event"] == "UNIT_MERGED"]
     if not rows and not merged:
         return None

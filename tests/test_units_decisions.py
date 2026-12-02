@@ -51,6 +51,33 @@ class UnitProgressTest(unittest.TestCase):
         self.assertEqual(info["units"][0]["status"], "completed")
         self.assertEqual(info["summary"]["done"], 1)
 
+    def test_walking_skeleton_approval_marks_unit_done(self):
+        # Issue #1: with skeleton-on, the first DAG unit is approved at Checkpoint "walking-skeleton", not
+        # "construction-unit". It must count as done, like AI-DLC's own checkpoint rule.
+        self.project.write("audit/later.md", audit_text([
+            event("2026-11-03T10:30:00Z", "UNIT_RESUMED", "code-generation", Unit="u1-items"),
+            event("2026-11-03T10:40:00Z", "UNIT_COMPLETED", "code-generation", Unit="u1-items"),
+            event("2026-11-03T10:41:00Z", "GATE_APPROVED", "code-generation", Unit="u1-items", Checkpoint="walking-skeleton"),
+        ]))
+        info = self.units()
+        self.assertEqual(info["doneBy"], "checkpoint")
+        self.assertEqual(info["units"][0]["status"], "completed")
+        self.assertEqual(info["summary"]["done"], 1)
+
+    def test_walking_skeleton_rejection_reopens_unit(self):
+        self.project.write("audit/later.md", audit_text([
+            event("2026-11-03T10:40:00Z", "UNIT_COMPLETED", "code-generation", Unit="u1-items"),
+            event("2026-11-03T10:41:00Z", "GATE_APPROVED", "code-generation", Unit="u1-items", Checkpoint="walking-skeleton"),
+            event("2026-11-03T10:45:00Z", "GATE_REJECTED", "code-generation", Unit="u1-items", Checkpoint="walking-skeleton"),
+        ]))
+        self.assertNotEqual(self.units()["units"][0]["status"], "completed")
+
+    def test_other_checkpoints_do_not_mark_unit_done(self):
+        self.project.write("audit/later.md", audit_text([
+            event("2026-11-03T10:41:00Z", "GATE_APPROVED", "code-generation", Unit="u1-items", Checkpoint="stage-review"),
+        ]))
+        self.assertNotEqual(self.units()["units"][0]["status"], "completed")
+
 
 class DecisionsTest(unittest.TestCase):
     def test_options_answers_and_mode(self):

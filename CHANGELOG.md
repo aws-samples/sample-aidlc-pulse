@@ -2,6 +2,19 @@
 
 All notable changes to AI-DLC Pulse. Releases are published to [aws-samples/sample-aidlc-pulse](https://github.com/aws-samples/sample-aidlc-pulse). The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/). The version is set in `version.py` and shown in the dashboard header.
 
+## [1.1.3] - 2026-12-02
+
+Tested against AI-DLC 2.11 (release 2.11.5). Changes since 1.1.2.
+
+### Changed
+
+- **Tested against AI-DLC 2.11.5** (was 2.11.4). The upstream event-name check passes against v2.11.5: no event names, unit checkpoint names, stage ids or per-unit stages changed. CI now pins `v2.11.5`.
+- **Commands cheatsheet updated for AI-DLC 2.11.5:** the knowledge note now lists Excel files, HTML pages and CSV, which `/aidlc knowledge` reads; `aidlc config --dry-run` explains what it does in a project set up with a newer release; and `aidlc config models --check` on Kiro names an agent model Kiro doesn't offer. Header and footer name release 2.11.5.
+
+### Fixed
+
+- **A unit approved as the walking skeleton stayed "In progress"** ([#1](https://github.com/aws-samples/sample-aidlc-pulse/issues/1)). With skeleton-on, AI-DLC approves the first unit in the dependency graph at the `walking-skeleton` checkpoint rather than `construction-unit`. Pulse now counts both as closing a unit, the same way the engine does, and a later rejection at either reopens it.
+
 ## [1.1.2] - 2026-11-19
 
 Tested against AI-DLC 2.11 (release 2.11.4). Dashboard navigation improvements, no change to what Pulse reads. Changes since 1.1.1.

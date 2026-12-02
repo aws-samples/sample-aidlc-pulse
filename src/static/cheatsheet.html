@@ -10,7 +10,7 @@
 <header>
   <div class="bar">
     <h1>AI-DLC <span>Commands Cheatsheet</span></h1>
-    <span class="meta">awslabs/aidlc-workflows · v2.11.4 (13 Nov 2026)</span>
+    <span class="meta">awslabs/aidlc-workflows · v2.11.5 (25 Nov 2026)</span>
     <span class="spacer"></span>
     <input id="q" type="search" placeholder="Filter commands, e.g. unit, scope, doctor" aria-label="Filter commands">
     <a class="btn" href="/">← Dashboard</a>
@@ -36,7 +36,7 @@
         <tr><td><code>export PATH="$HOME/.local/bin:$PATH"</code></td><td class="desc">Put <span class="inline"><code>aidlc</code></span> on PATH for this shell.</td></tr>
         <tr><td><code>aidlc config</code></td><td class="desc">Set up or refresh the current project (interactive: picks or asks for the harness).</td></tr>
         <tr><td><code>aidlc config --harness kiro</code></td><td class="desc">Set up for a named harness: <span class="inline"><code>kiro</code></span> (Kiro IDE ≥1.1.70 and Kiro CLI ≥2.24.1 on its v3 engine; <span class="inline"><code>kiro-ide</code></span> still works), <span class="inline"><code>kiro-v2</code></span> (Kiro CLI on its v2 engine), <span class="inline"><code>claude</code></span>, <span class="inline"><code>codex</code></span>, <span class="inline"><code>cursor</code></span>, <span class="inline"><code>opencode</code></span>, <span class="inline"><code>copilot</code></span>.</td></tr>
-        <tr><td><code>aidlc config --harness claude --dry-run</code></td><td class="desc">Preview the full plan without changing any files.</td></tr>
+        <tr><td><code>aidlc config --harness claude --dry-run</code></td><td class="desc">Preview the full plan without changing any files. In a project set up with a newer release than this computer's, it plans nothing and names the update and the pin instead.</td></tr>
         <tr><td><code>aidlc config --yes</code></td><td class="desc">Non-interactive refresh / confirm.</td></tr>
         <tr><td><code>aidlc doctor</code></td><td class="desc">Health check of machine, project and framework integrity.</td></tr>
       </table>
@@ -74,7 +74,7 @@
         <tr><td><code>aidlc config flags --bypass AIDLC_SKIP_ARTIFACT_GUARD --local --yes</code></td><td class="desc">Record a guard bypass (<span class="inline"><code>--clear-bypass</code></span> to undo).</td></tr>
         <tr><td><code>aidlc config project --plugins aidlc,test-pro --mcp none</code></td><td class="desc">Plugin selection and MCP consent.</td></tr>
         <tr><td><code>aidlc config providers [--check | --reset --yes]</code></td><td class="desc">Model provider (e.g. Bedrock) for non-Kiro harnesses.</td></tr>
-        <tr><td><code>aidlc config models [--check | --agent &lt;name&gt;]</code></td><td class="desc">Model and effort per agent tier.</td></tr>
+        <tr><td><code>aidlc config models [--check | --agent &lt;name&gt;]</code></td><td class="desc">Model and effort per agent tier. On Kiro, <span class="inline"><code>--check</code></span> also names an agent model your Kiro doesn't offer.</td></tr>
         <tr><td><code>aidlc config runtime [--show | --record-paths --yes | --reset --yes]</code></td><td class="desc">Runtime tool paths.</td></tr>
         <tr><td><code>aidlc config trust [--show | --check | --acknowledge --yes]</code></td><td class="desc">Harness trust settings.</td></tr>
         <tr><td><code>aidlc config trust --kiro-cli-workflows off --yes</code></td><td class="desc">Kiro CLI workflow trust (<span class="inline"><code>--kiro-workflows</code></span> for Kiro IDE).</td></tr>
@@ -207,7 +207,7 @@
 
     <section class="card">
       <h2><span class="n">11</span>Knowledge (DocumentKB)<span class="where">chat</span></h2>
-      <p class="note">Put PDFs, Word, Markdown, text under <span class="inline"><code>aidlc/spaces/&lt;space&gt;/knowledge/documents/</code></span>. Also <span class="inline"><code>/aidlc-knowledge &lt;verb&gt;</code></span>; <span class="inline"><code>--space &lt;name&gt;</code></span> targets another space.</p>
+      <p class="note">Put PDFs, Word and Excel files, HTML pages, Markdown, text and CSV under <span class="inline"><code>aidlc/spaces/&lt;space&gt;/knowledge/documents/</code></span>. Also <span class="inline"><code>/aidlc-knowledge &lt;verb&gt;</code></span>; <span class="inline"><code>--space &lt;name&gt;</code></span> targets another space.</p>
       <table>
         <tr><td><code>/aidlc knowledge onboard [path ...]</code></td><td class="desc">Index one or more files/folders, or sweep all new files. A path that can't be added is named with why; the others still go in.</td></tr>
         <tr><td><code>/aidlc knowledge sync</code></td><td class="desc">Reconcile the catalog with disk; retry extraction.</td></tr>
@@ -304,7 +304,7 @@
 
   </div>
 </main>
-<footer>Source: <a href="https://github.com/awslabs/aidlc-workflows">github.com/awslabs/aidlc-workflows</a>, docs/guide/12-cli-commands.md, 17-skills.md, 18-install-and-lifecycle.md, 05-scopes-and-depth.md, 04-phases-and-stages.md (release 2.11.4). Full option lists: <code class="plain">aidlc &lt;command&gt; --help</code> and <code class="plain">/aidlc --help</code>.</footer>
+<footer>Source: <a href="https://github.com/awslabs/aidlc-workflows">github.com/awslabs/aidlc-workflows</a>, docs/guide/12-cli-commands.md, 17-skills.md, 18-install-and-lifecycle.md, 05-scopes-and-depth.md, 04-phases-and-stages.md (release 2.11.5). Full option lists: <code class="plain">aidlc &lt;command&gt; --help</code> and <code class="plain">/aidlc --help</code>.</footer>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script src="/cheatsheet.js"></script>

@@ -50,7 +50,7 @@ python3 server.py --project /path/to/your-aidlc-project
 | `--stall-minutes` | `15` | How long a working stage can go without audit activity before it's flagged as possibly stalled (1–1440) |
 | `--harness` | first found | Harness folder to read (`.kiro`, `.claude`, `.codex`, `.cursor`, `.opencode`) when more than one is installed. AI-DLC records don't say which harness ran them, so with several installed the dashboard shows a warning |
 
-Tested against AI-DLC 2.11 (release 2.11.4). The header shows the project's AI-DLC release from `<harness>/tools/data/aidlc-stamp.json`; on another release the dashboard shows a warning, because event names or file layouts may have changed.
+Tested against AI-DLC 2.11 (release 2.11.5). The header shows the project's AI-DLC release from `<harness>/tools/data/aidlc-stamp.json`; on another release the dashboard shows a warning, because event names or file layouts may have changed.
 
 The page checks for changes every 5 seconds (every 15 seconds in a background tab) and only redraws when something changed.
 
@@ -111,7 +111,7 @@ How it's worked out:
 |---|---|
 | Which units are planned | The fenced `yaml` edge block in `inception/units-generation/unit-of-work-dependency.md`, then `runtime-graph.json` (`bolt_dag.units`), then the older "Unit N (Name)" dependency table |
 | A unit's progress at each stage | `UNIT_STARTED`, `UNIT_PAUSED`, `UNIT_RESUMED`, `UNIT_COMPLETED` and `UNIT_SKIPPED` audit events, keyed by stage and unit. A stage gate rejected for the unit reopens it |
-| When a unit is done | Approved at its `construction-unit` checkpoint and not rejected since, which is how AI-DLC counts it. Without checkpoints: every per-unit stage completed or skipped |
+| When a unit is done | Approved at its `construction-unit` checkpoint (or, for the first unit with skeleton-on, the `walking-skeleton` checkpoint) and not rejected since, which is how AI-DLC counts it. Without checkpoints: every per-unit stage completed or skipped |
 | Runs with no unit events | Each cell takes the overall status of its stage |
 
 ### Timeline
@@ -219,7 +219,7 @@ python3 -m unittest discover -s tests -t .
 The tests build small synthetic projects in a temp folder, so they need no AI-DLC install. To also check that the audit event names Pulse matches still exist in AI-DLC, point the tests at the engine source:
 
 ```bash
-git clone --depth 1 --branch v2.11.4 https://github.com/awslabs/aidlc-workflows.git /tmp/aidlc-src
+git clone --depth 1 --branch v2.11.5 https://github.com/awslabs/aidlc-workflows.git /tmp/aidlc-src
 AIDLC_SOURCE=/tmp/aidlc-src python3 -m unittest tests.test_events -v
 # or, in an installed project: AIDLC_AUDIT_TS=<project>/.kiro/tools/aidlc-audit.ts
 ```
